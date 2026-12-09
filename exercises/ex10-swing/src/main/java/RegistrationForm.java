@@ -1,10 +1,15 @@
+import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
+import javax.swing.border.EmptyBorder;
 
 /**
  * Exercise (Chapter 4: GUIs with Swing) — matching a layout.
@@ -32,13 +37,26 @@ public class RegistrationForm {
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
+    JPanel panel = new JPanel(new BorderLayout());
+    panel.setBorder(new EmptyBorder(8, 20, 8, 20));
+    JPanel fields = new JPanel(new GridBagLayout());
+    GridBagConstraints position = new GridBagConstraints();
+    position.insets = new Insets(2, 0, 2, 8);
+    position.anchor = GridBagConstraints.LINE_END;
+    fields.add(new JLabel("First name:"), position);
+    position.gridy = 1;
+    fields.add(new JLabel("Last name:"), position);
+    position.gridx = 1;
+    position.gridy = 0;
+    position.insets = new Insets(2, 0, 2, 0);
+    fields.add(new JTextField(12), position);
+    position.gridy = 1;
+    fields.add(new JTextField(12), position);
+    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER));
+    buttons.add(new JButton("Submit"));
+    buttons.add(new JButton("Cancel"));
+    panel.add(fields, BorderLayout.CENTER);
+    panel.add(buttons, BorderLayout.SOUTH);
     return panel;
   }
 
